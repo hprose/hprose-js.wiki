@@ -2,9 +2,9 @@ Hprose 有三个使用 JavaScript 实现的版本，分别是：
 
 * [https://github.com/hprose/hprose-js](https://github.com/hprose/hprose-js)（后面我们称它为 Javascript 版本）
 * [https://github.com/hprose/hprose-html5](https://github.com/hprose/hprose-html5)（后面我们称它为 HTML5 版本）
-* [https://github.com/hprose/hprose-nodejs](https://github.com/hprose/hprose-nodejs)（后面我们称它为 Nodejs 版本）
+* [https://github.com/hprose/hprose-nodejs](https://github.com/hprose/hprose-nodejs)（后面我们称它为 node.js 版本）
 
-其中 JavaScript 是较早的版本，HTML5 版本是后来新加的版本，这两个版本都是为浏览器设计的。Nodejs 版本是为 Nodejs 平台专门设计的。
+其中 JavaScript 是较早的版本，HTML5 版本是后来新加的版本，这两个版本都是为浏览器设计的。node.js 版本是为 node.js 平台专门设计的。
 
 JavaScript 版本支持的浏览器和平台更多，比如 IE6 到 IE9，Safari 5，Opera，Netscape，Konqueror，甚至 Symbian 的浏览器都支持。
 
