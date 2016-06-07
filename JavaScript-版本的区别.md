@@ -1,4 +1,4 @@
-Hprose 有 三个使用 JavaScript 实现的版本，分别是：
+Hprose 有三个使用 JavaScript 实现的版本，分别是：
 
 * [https://github.com/hprose/hprose-js](https://github.com/hprose/hprose-js)（后面我们称它为 Javascript 版本）
 * [https://github.com/hprose/hprose-html5](https://github.com/hprose/hprose-html5)（后面我们称它为 HTML5 版本）
