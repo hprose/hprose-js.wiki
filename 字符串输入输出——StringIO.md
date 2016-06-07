@@ -63,7 +63,9 @@ console.log(StringIO.utf8Length('🇨🇳🇺🇸'));
 执行结果为：
 
 >
+```
 6
 16
+```
 >
 
