@@ -1,0 +1,69 @@
+# 概述
+
+在高版本浏览器和 node.js 中，JavaScript 提供了 `ArrayBuffer` 和 `Uint8Array` 等 `TypedArray` 可以对二进制数据进行操作。但在低版本浏览器中并没有这些对象，而且这些对象没有自动伸缩性，不方便流式操作，相互转换也比较麻烦。
+
+为兼容低版本浏览器，并且可以方便操作字符串和二进制数据，hprose for JavaScript 提供了一个 `StringIO` 对象。`StringIO` 是一个可自动伸缩的，可流式读写数据的工具类。
+
+# 创建 StringIO 对象
+
+```javascript
+new StringIO();
+new StringIO(data);
+new StringIO(data[, strOffset[, length]]);
+```
+
+不带参数的构造器创建一个空的 `StringIO` 对象。空的 `StringIO` 对象可以进行写操作。
+
+带 1 个参数的构造器，其中 `data` 参数是 `String` 类型的对象，如果是其它类型的对象，将会自动调用其上的 `toString()` 方法转换为 `String` 类型的对象。
+
+带 2-3 个参数的构造器，其中 `data` 参数为 `String` 类型的对象，`strOffset` 为起始偏移量，`length` 为数据长度。
+
+# 方法
+
+## utf8Encode 方法
+
+```javascript
+StringIO.utf8Encode(str);
+```
+
+该方法的功能是将 `UTF-16` 编码的字符串 `str` 转换为 `UTF-8` 编码的二进制字符串作为结果返回，`str` 本身不会被修改。
+
+其中，`str` 参数为 `String` 类型的对象。
+
+如果 `str` 不是正确的 `UTF-16` 编码的字符串，会抛出信息为 `Malformed string` 的异常。
+
+## utf8Decode 方法
+
+```javascript
+StringIO.utf8Decode(binstr);
+```
+
+该方法的功能是将 `UTF-8` 编码的二进制字符串 `binstr` 解码成普通的 `UTF-16` 编码的 JavaScript 字符串作为结果返回，`binstr` 本身不会被修改。
+
+其中，`binstr` 参数为 `String` 类型的对象。
+
+如果 `binstr` 不是正确的 `UTF-8` 编码的二进制字符串，会抛出异常。
+
+## utf8Length 方法
+
+```javascript
+StringIO.utf8Length(str);
+```
+
+该方法的参数 `str` 为 `UTF-16` 编码的字符串，该方法的返回值为将 `str` 转换为 `UTF-8` 编码的二进制字符串的长度，`str` 本身不会被修改。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+console.log(StringIO.utf8Length('你好'));
+console.log(StringIO.utf8Length('🇨🇳🇺🇸'));
+```
+
+执行结果为：
+
+>
+6
+16
+>
+
