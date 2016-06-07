@@ -2,7 +2,7 @@ Hprose for JavaScript 有两个版本，分别是：
 
 * [https://github.com/hprose/hprose-js](https://github.com/hprose/hprose-js)（后面我们称它为 Javascript 版本）
 * [https://github.com/hprose/hprose-html5](https://github.com/hprose/hprose-html5)（后面我们称它为 HTML5 版本）
-* [https://github.com/hprose/hprose-html5](https://github.com/hprose/hprose-nodejs)（后面我们称它为 Nodejs 版本）
+* [https://github.com/hprose/hprose-nodejs](https://github.com/hprose/hprose-nodejs)（后面我们称它为 Nodejs 版本）
 
 其中 JavaScript 是较早的版本，HTML5 版本是后来新加的版本，这两个版本都是为浏览器设计的。Nodejs 版本是为 Nodejs 平台专门设计的。
 
