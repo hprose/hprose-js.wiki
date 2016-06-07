@@ -292,3 +292,32 @@ stringIO.writeUInt32LE(uint32);
 
 无返回值。
 
+## writeUTF16AsUTF8 方法
+
+```javascript
+stringIO.writeUTF16AsUTF8(str);
+```
+
+往 `stringIO` 对象的末尾以 `UTF-8` 编码方式写入 `UTF-16` 编码的字符串 `str`。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会增加相应的长度。
+
+无返回值。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+stringIO.writeUTF16AsUTF8('你好');
+console.log(stringIO.length());
+stringIO.writeUTF16AsUTF8('🇨🇳🇺🇸');
+console.log(stringIO.length());
+```
+
+>
+```
+6
+22
+```
+>
