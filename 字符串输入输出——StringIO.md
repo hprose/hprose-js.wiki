@@ -32,6 +32,23 @@ StringIO.utf8Encode(str);
 
 如果 `str` 不是正确的 `UTF-16` 编码的字符串，会抛出信息为 `Malformed string` 的异常。
 
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+console.log(StringIO.utf8Encode('你好'));
+console.log(StringIO.utf8Encode('🇨🇳🇺🇸'));
+```
+
+执行结果为：
+
+>
+```
+ä½ å¥½
+ð¨ð³ðºð¸
+```
+>
+
 ## utf8Decode 方法
 
 ```javascript
