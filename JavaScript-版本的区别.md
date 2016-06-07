@@ -38,8 +38,8 @@ Promises/A+ 规范支持|:white_check_mark:|:white_check_mark:|:white_check_mark
 RequireJS(AMD)|:white_check_mark:|:white_check_mark:|:x:
 SeaJS(CMD)|:white_check_mark:|:white_check_mark:|:x:
 CommonJS|:white_check_mark:|:white_check_mark:|:white_check_mark:
-全局的 HproseXXX (例如 HproseClient)|:white_check_mark:|:x:|:white_check_mark:
-hprose.XXX (例如 hprose.Client)|:white_check_mark:|:white_check_mark:|:white_check_mark:
+全局对象(HproseClient)|:white_check_mark:|:x:|:white_check_mark:
+hprose名空间(hprose.Client)|:white_check_mark:|:white_check_mark:|:white_check_mark:
 
 * _:question: 表示未测试，可能支持_
 * _:white_check_mark: 表示支持_
