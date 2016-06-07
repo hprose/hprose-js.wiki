@@ -127,3 +127,28 @@ console.log(StringIO.utf16Length('ð¨ð³ðºð¸'));
 8
 ```
 >
+
+## isUTF8 方法
+
+```javascript
+StringIO.isUTF8(str);
+```
+
+该方法的判断参数 `str` 是否为 `UTF-8` 编码的二进制字符串，是返回 true，否则返回 false。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+console.log(StringIO.isUTF8('hello'));
+console.log(StringIO.isUTF8('你好'));
+console.log(StringIO.isUTF8('ð¨ð³ðºð¸'));
+```
+
+>
+```
+true
+false
+true
+```
+>
