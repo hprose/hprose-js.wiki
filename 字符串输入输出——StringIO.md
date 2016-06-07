@@ -103,3 +103,27 @@ console.log(StringIO.utf8Length('🇨🇳🇺🇸'));
 ```
 >
 
+## utf16Length 方法
+
+```javascript
+StringIO.utf16Length(str);
+```
+
+该方法的参数 `binstr` 为 `UTF-8` 编码的字符串，该方法的返回值为将 `binstr` 转换为 `UTF-16` 编码的字符串的长度，`binstr` 本身不会被修改。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+console.log(StringIO.utf16Length('ä½ å¥½'));
+console.log(StringIO.utf16Length('ð¨ð³ðºð¸'));
+```
+
+执行结果为：
+
+>
+```
+2
+8
+```
+>
