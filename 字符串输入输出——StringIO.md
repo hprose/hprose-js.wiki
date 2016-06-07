@@ -61,6 +61,23 @@ StringIO.utf8Decode(binstr);
 
 如果 `binstr` 不是正确的 `UTF-8` 编码的二进制字符串，会抛出异常。
 
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+console.log(StringIO.utf8Decode('ä½ å¥½'));
+console.log(StringIO.utf8Decode('ð¨ð³ðºð¸'));
+```
+
+执行结果为：
+
+>
+```
+你好
+🇨🇳🇺🇸
+```
+>
+
 ## utf8Length 方法
 
 ```javascript
