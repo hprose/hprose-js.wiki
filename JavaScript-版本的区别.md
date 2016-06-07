@@ -21,7 +21,7 @@ Hprose for JavaScript 在 2.0 版本之前，在功能上比 HTML5 版本要弱�
 二进制数据支持| :white_check_mark:|:white_check_mark:|:white_check_mark:
 浏览器应用|:white_check_mark:|:white_check_mark:|:x:
 老旧版本的浏览器|:white_check_mark:|:x:|:x:
-跨域支持|通过 Flash 和 CORS 方式|仅通过 CORS 方式|:white_check_mark:
+跨域支持|Flash 和 CORS 方式|CORS 方式|:white_check_mark:
 HTTP 客户端|:white_check_mark:|:white_check_mark:|:white_check_mark:
 TCP 客户端|:white_check_mark:|:white_check_mark:|:white_check_mark:
 UNIX Socket 客户端|:x:|:x:|:white_check_mark:
@@ -39,7 +39,7 @@ RequireJS(AMD)|:white_check_mark:|:white_check_mark:|:x:
 SeaJS(CMD)|:white_check_mark:|:white_check_mark:|:x:
 CommonJS|:white_check_mark:|:white_check_mark:|:white_check_mark:
 全局对象(HproseClient)|:white_check_mark:|:x:|:white_check_mark:
-hprose名空间(hprose.Client)|:white_check_mark:|:white_check_mark:|:white_check_mark:
+名空间(hprose.Client)|:white_check_mark:|:white_check_mark:|:white_check_mark:
 
 * _:question: 表示未测试，可能支持_
 * _:white_check_mark: 表示支持_
