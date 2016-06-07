@@ -86,12 +86,21 @@ StringIO.utf8Length(str);
 
 该方法的参数 `str` 为 `UTF-16` 编码的字符串，该方法的返回值为将 `str` 转换为 `UTF-8` 编码的二进制字符串的长度，`str` 本身不会被修改。
 
+其结果与：
+
+```javascript
+StringIO.utf8Encode(str).length
+```
+
+相同，但是 `utf8Length` 速度更快。
+
 例如：
 
 ```javascript
 var StringIO = hprose.StringIO;
 console.log(StringIO.utf8Length('你好'));
 console.log(StringIO.utf8Length('🇨🇳🇺🇸'));
+console.log(StringIO.utf8Encode('🇨🇳🇺🇸').length);
 ```
 
 执行结果为：
@@ -100,23 +109,32 @@ console.log(StringIO.utf8Length('🇨🇳🇺🇸'));
 ```
 6
 16
+16
 ```
 >
 
 ## utf16Length 方法
 
 ```javascript
-StringIO.utf16Length(str);
+StringIO.utf16Length(binstr);
 ```
 
 该方法的参数 `binstr` 为 `UTF-8` 编码的字符串，该方法的返回值为将 `binstr` 转换为 `UTF-16` 编码的字符串的长度，`binstr` 本身不会被修改。
 
+其结果与：
+
+```javascript
+StringIO.utf8Decode(binstr).length
+```
+
+相同，但是 `utf16Length` 速度更快。
 例如：
 
 ```javascript
 var StringIO = hprose.StringIO;
 console.log(StringIO.utf16Length('ä½ å¥½'));
 console.log(StringIO.utf16Length('ð¨ð³ðºð¸'));
+console.log(StringIO.utf8Decode('ð¨ð³ðºð¸').length);
 ```
 
 执行结果为：
@@ -124,6 +142,7 @@ console.log(StringIO.utf16Length('ð¨ð³ðºð¸'));
 >
 ```
 2
+8
 8
 ```
 >
