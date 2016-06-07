@@ -30,8 +30,8 @@ Hprose 支持众多流行的编程语言，例如：
 
 如果你非常喜欢，请点击右上角的 Fork，这样就可以直接将本项目直接复制到您的名下。
 
-如果您有问题需要反馈，请点击 github 上的 [issues](https://github.com/hprose/hprose-html5/issues) 提交您的问题。
+如果您有问题需要反馈，请点击 github 上的 [issues](https://github.com/hprose/hprose-js/issues) 提交您的问题。
 
-如果您改进了代码，并且愿意将它合并到本项目中，你可以使用 github 的 [pull requests](https://github.com/hprose/hprose-html5/pulls) 功能来提交您的修改。
+如果您改进了代码，并且愿意将它合并到本项目中，你可以使用 github 的 [pull requests](https://github.com/hprose/hprose-js/pulls) 功能来提交您的修改。
 
 接下来让我们开始 Hprose for JavaScript 之旅吧。
