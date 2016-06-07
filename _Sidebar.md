@@ -2,7 +2,7 @@
 
 **[[2.0 新特征]]**
 
-**[[Hprose 的 JavaScript 各个版本的区别]]**
+**[[JavaScript 版本的区别]]**
 
 **[[异步编程——Future（Promise）]]**
 * [[概述|异步编程——Future（Promise）#概述]]
