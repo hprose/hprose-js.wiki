@@ -171,3 +171,124 @@ false
 true
 ```
 >
+
+# StringIO.prototype 上的方法
+
+下面我们用 `stringIO` 这个变量名来指代 `StringIO` 的实例对象。
+
+## length 方法
+
+```javascript
+stringIO.length();
+```
+
+该方法返回当前 `stringIO` 对象的长度。
+
+## position 方法
+
+```javascript
+stringIO.position();
+```
+
+该方法返回在对 `stringIO` 对象进行读取操作时的当前位置。当 `position` 返回值为 0 时，表示位于数据的开头，当 `position` 返回值与 `length` 返回值相同时，表示已没有可读取的数据。
+
+## mark 方法
+
+```javascript
+stringIO.mark();
+```
+
+保存当前的读写位置。如果对该方法进行多次调用，则只有最后一次保存的读写位置可以被恢复。
+
+无返回值。
+
+## reset 方法
+
+```javascript
+stringIO.reset();
+```
+
+恢复由 `mark` 方法保存的读写位置。
+
+无返回值。
+
+## clear 方法
+
+```javascript
+stringIO.reset();
+```
+
+清空 `stringIO` 对象，并将读写位置归零。
+
+无返回值。
+
+## writeByte 方法
+
+```javascript
+stringIO.writeByte(byte);
+```
+
+往 `stringIO` 对象的末尾写入一个字节。
+
+byte 的范围是 0-255 的整数。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会相应加 1。
+
+无返回值。
+
+## writeInt32BE 方法
+
+```javascript
+stringIO.writeInt32BE(int32);
+```
+
+往 `stringIO` 对象的末尾按照 BigEndian 方式写入一个32位有符号整数（4个字节）。
+
+`int32` 的范围是从 -2147483648 到 2147483647，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
+
+无返回值。
+
+## writeUInt32BE 方法
+
+```javascript
+stringIO.writeUInt32BE(uint32);
+```
+
+往 `stringIO` 对象的末尾按照 BigEndian 方式写入一个32位无符号整数（4个字节）。
+
+`uint32` 的范围是从 0 到 4294967295，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
+
+无返回值。
+
+## writeInt32LE 方法
+
+```javascript
+stringIO.writeInt32LE(int32);
+```
+
+往 `stringIO` 对象的末尾按照 LittleEndian 方式写入一个32位有符号整数（4个字节）。
+
+`int32` 的范围是从 -2147483648 到 2147483647，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
+
+无返回值。
+
+## writeUInt32LE 方法
+
+```javascript
+stringIO.writeUInt32LE(uint32);
+```
+
+往 `stringIO` 对象的末尾按照 LittleEndian 方式写入一个32位无符号整数（4个字节）。
+
+`uint32` 的范围是从 0 到 4294967295，超出范围会抛出 `TypeError('value is out of bounds')` 的异常。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会相应加 4。如果容量不足，将会自动扩容。
+
+无返回值。
+
