@@ -552,3 +552,31 @@ stringIO.skip(n);
 执行成功后，`stringIO` 对象的 `position` 属性将会相应加 n。
 
 如果当前位置到结尾不足 `n` 个字符，则略过全部剩余字符并返回略过的剩余字符数，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+## readString 方法
+
+```javascript
+stringIO.readString(tag);
+```
+
+从 `stringIO` 对象的当前位置开始读取，直到遇到与 `tag` 相同的字符为止，并以字符串返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应增加读取到的字符数。
+
+读取到的字符串中包含有最后的 `tag` 字符。
+
+如果读取到结尾仍然没有遇到与 `tag` 相同的字符，则返回所有剩余的字符，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+## readUntil 方法
+
+```javascript
+stringIO.readUntil(tag);
+```
+
+从 `stringIO` 对象的当前位置开始读取，直到遇到与 `tag` 相同的字节为止，并以字符串返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应增加读取到的字符数。
+
+读取到的数据中不包含有最后的 `tag` 字符。但在位置计算上会算上 `tag` 字符。这是它与 readString 方法的唯一区别。
+
+如果读取到结尾仍然没有遇到与 `tag` 相同的字符，则返回所有剩余的字符，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
