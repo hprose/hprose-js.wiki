@@ -480,3 +480,75 @@ for (i = n, n = stringIO.length(); i < n; i++) {
 好
 ```
 >
+
+## readInt32BE 方法
+
+```javascript
+stringIO.readInt32BE();
+```
+
+从 `stringIO` 对象的当前位置读取 4 个字节，按照 BigEndian 编码方式转换为一个 32 位有符号整型数，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
+## readUInt32BE 方法
+
+```javascript
+stringIO.readUInt32BE();
+```
+
+从 `stringIO` 对象的当前位置读取 4 个字节，按照 BigEndian 编码方式转换为一个 32 位无符号整型数，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
+## readInt32LE 方法
+
+```javascript
+stringIO.readInt32LE();
+```
+
+从 `stringIO` 对象的当前位置读取 4 个字节，按照 LittleEndian 编码方式转换为一个 32 位有符号整型数，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
+## readUInt32LE 方法
+
+```javascript
+stringIO.readUInt32LE();
+```
+
+从 `stringIO` 对象的当前位置读取 4 个字节，按照 LittleEndian 编码方式转换为一个 32 位无符号整型数，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 4。
+
+如果当前位置到结尾不足 4 个字节，则抛出 `Error('EOF')` 异常。
+
+## read 方法
+
+```javascript
+stringIO.read(n);
+```
+
+从 `stringIO` 对象的当前位置读取长度为 `n` 的字符串，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 `n`。
+
+如果当前位置到结尾不足 `n` 个字符，则读取全部剩余字符并返回，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+## skip 方法
+
+```javascript
+stringIO.skip(n);
+```
+
+从 `stringIO` 对象的当前位置略过 `n` 个字符，并返回实际略过的字符数。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 n。
+
+如果当前位置到结尾不足 `n` 个字符，则略过全部剩余字符并返回略过的剩余字符数，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
