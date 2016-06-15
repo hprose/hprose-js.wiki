@@ -664,3 +664,35 @@ console.log(stringIO.readUTF16AsUTF8(2));
 ä½ å¥½
 ```
 >
+
+## take 方法
+
+```javascript
+stringIO.take();
+```
+
+以字符串形式返回 `stringIO` 中的所有内容，并清空 `stringIO`。
+
+## toString 方法
+
+```javascript
+stringIO.toString();
+```
+
+以字符串形式返回 `stringIO` 中的所有内容。
+
+## clone 方法
+
+```javascript
+stringIO.clone();
+```
+
+返回当前对象的副本。对新对象的操作，不影响当前对象。
+
+## trunc 方法
+
+```javascript
+stringIO.trunc();
+```
+
+对 `stringIO` 对象中已经读取的数据部分进行截断处理，只保留未读取的数据，读取偏移量将归零，数据长度将变为剩余数据的长度。如果之前执行过 `mark` 方法，`mark` 方法保存的位置信息也会被归零。
