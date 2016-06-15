@@ -580,3 +580,31 @@ stringIO.readUntil(tag);
 读取到的数据中不包含有最后的 `tag` 字符。但在位置计算上会算上 `tag` 字符。这是它与 readString 方法的唯一区别。
 
 如果读取到结尾仍然没有遇到与 `tag` 相同的字符，则返回所有剩余的字符，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+## readUTF8 方法
+
+```javascript
+stringIO.readUTF8(n);
+```
+
+假设 `stringIO` 当前读取位置是 `UTF-8` 编码的二进制字符串，转换成 `UTF-16` 编码的字符为 `n` 个，该方法将返回这个 `n` 个字符的 `UTF-8` 编码的字符串，即读取的字符串跟存储的字符串编码是一致的，但是在个数统计上按照 `UTF-16` 编码方式统计。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应增加读取到的字符串的 `UTF-8` 编码的字节数。
+
+如果当前位置到结尾不足 `n` 个字符，则读取全部剩余字符并返回，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+var i, n;
+stringIO.writeUTF16AsUTF8('你好');
+console.log(stringIO.readUTF8(2));
+```
+
+>
+```
+ä½ å¥½
+```
+>
