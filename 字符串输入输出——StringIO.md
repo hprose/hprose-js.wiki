@@ -591,7 +591,7 @@ stringIO.readUTF8(n);
 
 执行成功后，`stringIO` 对象的 `position` 属性将会相应增加读取到的字符串的 `UTF-8` 编码的字节数。
 
-如果当前位置到结尾不足 `n` 个字符，则读取全部剩余字符并返回，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+如果当前位置到结尾不足 `n` 个 `UTF-16` 编码的字符，则读取全部剩余字符并返回，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
 
 例如：
 
@@ -606,5 +606,33 @@ console.log(stringIO.readUTF8(2));
 >
 ```
 ä½ å¥½
+```
+>
+
+## readUTF8AsUTF16 方法
+
+```javascript
+stringIO.readUTF8AsUTF16(n);
+```
+
+假设 `stringIO` 当前读取位置是 `UTF-8` 编码的二进制字符串，转换成 `UTF-16` 编码的字符为 `n` 个，该方法将返回这个 `n` 个字符的 `UTF-16` 编码的字符串。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应增加读取到的字符串的 `UTF-8` 编码的字节数。
+
+如果当前位置到结尾不足 `n` 个 `UTF-16` 编码的字符，则读取全部剩余字符并返回，`stringIO` 对象的 `position` 属性将被设置为与 `length` 相同。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+var i, n;
+stringIO.writeUTF16AsUTF8('你好');
+console.log(stringIO.readUTF8AsUTF16(2));
+```
+
+>
+```
+你好
 ```
 >
