@@ -420,7 +420,6 @@ for (i = n, n = stringIO.length(); i < n; i++) {
 }
 console.log('----');
 console.log(stringIO.readByte());
-console.log('----');
 ```
 
 >
@@ -436,7 +435,6 @@ console.log('----');
 22909
 ----
 -1
-----
 ```
 >
 
