@@ -467,9 +467,7 @@ stringIO.write('你好');
 for (i = n, n = stringIO.length(); i < n; i++) {
     console.log(stringIO.readChar());
 }
-console.log('----');
-console.log(stringIO.readChar());
-console.log('----');```
+```
 
 >
 ```
@@ -482,8 +480,5 @@ console.log('----');```
 ----
 你
 好
-----
-
-----
 ```
 >
