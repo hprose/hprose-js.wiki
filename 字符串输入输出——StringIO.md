@@ -321,3 +321,35 @@ console.log(stringIO.length());
 22
 ```
 >
+
+## writeUTF8AsUTF16 方法
+
+```javascript
+stringIO.writeUTF8AsUTF16(binstr);
+```
+
+往 `stringIO` 对象的末尾以 `UTF-16` 编码方式写入 `UTF-8` 编码的二进制字符串 `binstr`。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会增加相应的长度。
+
+无返回值。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+stringIO.writeUTF8AsUTF16('ä½ å¥½');
+console.log(stringIO.length());
+stringIO.writeUTF8AsUTF16('ð¨ð³ðºð¸');
+console.log(stringIO.length());
+console.log(stringIO.toString());
+```
+
+>
+```
+2
+10
+你好🇨🇳🇺🇸
+```
+>
