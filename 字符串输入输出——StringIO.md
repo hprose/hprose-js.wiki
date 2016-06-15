@@ -388,3 +388,102 @@ console.log(stringIO.toString());
 你好🇨🇳🇺🇸3.14
 ```
 >
+
+## readByte 方法
+
+```javascript
+stringIO.readByte();
+```
+
+从 `stringIO` 对象的当前位置读取一个字节，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 1。
+
+如果当前位置已在结尾，则返回 -1。
+
+注意：该方法仅对二进制编码的数据有效。如果内容中包含有 `UTF-16` 编码的字符串，返回的将是 `UTF-16` 的字符的数字编码，该编码可能会大于 255。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+var i, n;
+stringIO.writeUTF16AsUTF8('你好');
+for (i = 0, n = stringIO.length(); i < n; i++) {
+    console.log(stringIO.readByte());
+}
+console.log('----');
+stringIO.write('你好');
+for (i = n, n = stringIO.length(); i < n; i++) {
+    console.log(stringIO.readByte());
+}
+console.log('----');
+console.log(stringIO.readByte());
+console.log('----');
+```
+
+>
+```
+228
+189
+160
+229
+165
+189
+----
+20320
+22909
+----
+-1
+----
+```
+>
+
+## readChar 方法
+
+```javascript
+stringIO.readChar();
+```
+
+从 `stringIO` 对象的当前位置读取一个字符，并返回。
+
+执行成功后，`stringIO` 对象的 `position` 属性将会相应加 1。
+
+如果当前位置已在结尾，则返回 ''。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+var i, n;
+stringIO.writeUTF16AsUTF8('你好');
+for (i = 0, n = stringIO.length(); i < n; i++) {
+    console.log(stringIO.readChar());
+}
+console.log('----');
+stringIO.write('你好');
+for (i = n, n = stringIO.length(); i < n; i++) {
+    console.log(stringIO.readChar());
+}
+console.log('----');
+console.log(stringIO.readChar());
+console.log('----');```
+
+>
+```
+ä
+½
+ 
+å
+¥
+½
+----
+你
+好
+----
+
+----
+```
+>
