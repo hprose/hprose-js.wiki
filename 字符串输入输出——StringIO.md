@@ -353,3 +353,38 @@ console.log(stringIO.toString());
 你好🇨🇳🇺🇸
 ```
 >
+
+## write 方法
+
+```javascript
+stringIO.write(data);
+```
+
+往 `stringIO` 对象的末尾写入数据 `data`，对数据 `data` 不做编解码处理。
+
+执行成功后，`stringIO` 对象的 `length` 属性将会增加相应的长度。
+
+无返回值。
+
+例如：
+
+```javascript
+var StringIO = hprose.StringIO;
+var stringIO = new StringIO();
+stringIO.write('你好');
+console.log(stringIO.length());
+stringIO.write('🇨🇳🇺🇸');
+console.log(stringIO.length());
+stringIO.write(3.14);
+console.log(stringIO.length());
+console.log(stringIO.toString());
+```
+
+>
+```
+2
+10
+14
+你好🇨🇳🇺🇸3.14
+```
+>
