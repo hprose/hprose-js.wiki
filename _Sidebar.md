@@ -161,7 +161,7 @@
   * [[readList 方法|Hprose 序列化#readlist 方法]]
   * [[readMap 方法|Hprose 序列化#readmap 方法]]
   * [[readObject 方法|Hprose 序列化#readobject 方法]]
-  * [[reset 方法|Hprose 序列化#reset 方法]]
+  * [[reset 方法|Hprose 序列化#reset 方法 1]]
 * [[hprose.Formatter|Hprose 序列化#hproseformatter]]
   * [[serialize 方法|Hprose 序列化#serialize 方法 1]]
   * [[unserialize 方法|Hprose 序列化#unserialize 方法 1]]
