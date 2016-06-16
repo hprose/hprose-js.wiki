@@ -102,7 +102,11 @@ var BinaryString = hprose.BinaryString;
 var bs = new BinaryString(str);
 ```
 
-将 `str` 包装成 `BinaryString` 对象，在序列化时，将按照二进制数据进行序列化。该对象还有一个简化的构造方法：
+将 `str` 包装成 `BinaryString` 对象，在序列化时，将按照二进制数据进行序列化。
+
+## binary 方法
+
+该对象还有一个简化的构造方法：
 
 ```javascript
 var bs = hprose.binary(str);
@@ -115,16 +119,22 @@ var bs = hprose.binary(str);
 ## 构造器方法
 
 ```javascript
-var writer = new Writer(stream[, simple]);
+var writer = new Writer(stream[, simple[, binary]]);
 ```
 
-第一个参数 `stream` 是一个 `BytesIO` 的实例对象，序列化数据将会写入到该对象中。
+第一个参数 `stream` 是一个 `StringIO` 的实例对象，序列化数据将会写入到该对象中。
 
 第二个参数 `simple` 如果为 `true`，则不使用引用方式序列化，通常在序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
 
+第三个参数 `binary` 为 `true` 时，数据序列化为二进制字符串，为 `false` 时，序列化为普通字符串。只有当序列化数据中包含二进制字符串数据时，才需要将该参数设置为 `true`。序列化为二进制字符串的效率要低于序列化为普通字符串的效率。
+
 ## stream 属性
 
-只读属性，返回当前用于写入序列化数据的 `BytesIO` 实例对象。该属性的值即上面构造器中的第一个参数。
+只读属性，返回当前用于写入序列化数据的 `StringIO` 实例对象。该属性的值即上面构造器中的第一个参数。
+
+## binary 属性
+
+可读写属性，表示该对象是否以二进制序列化，该属性的默认值即上面构造器的第三个参数。
 
 ## serialize 方法
 
@@ -200,16 +210,16 @@ writer.writeTimeWithRef(value);
 
 序列化一个本地时间值 `value`，如果该值之前被序列化过，则作为引用序列化。
 
-## writeBytes 方法
+## writeBinary 方法
 
 ```javascript
-writer.writeBytes(value);
+writer.writeBinary(value);
 ```
 
-序列化一个二进制数据值 `value`。其中 `value` 为 `ArrayBuffer`、`Uint8Array`、`BytesIO` 类型的实例对象或是元素是纯整数且数字范围是 0-255 的普通数组。
+序列化一个二进制数据值 `value`。其中 `value` 为 `BinaryString` 类型的实例对象或保存了二进制字符串的 `String` 类型的对象。只有当 `binary` 属性为 `true` 时，该方法才能调用，否则抛出异常。
 
 ```javascript
-writer.writeBytesWithRef(value);
+writer.writeBinaryWithRef(value);
 ```
 
 序列化一个二进制数据值 `value`，如果该值之前被序列化过，则作为引用序列化。
@@ -234,11 +244,7 @@ writer.writeStringWithRef(value);
 writer.writeList(value);
 ```
 
-序列化一个 List 值 `value`。其中 `value` 是一个普通数组或者 TypedArray 类型的实例对象。
-
->
-**注意：对 Uint8Array 类型的实例对象使用 writeBytes 会更加高效。**
->
+序列化一个 List 值 `value`。其中 `value` 是一个数组的实例对象。
 
 ```javascript
 writer.writeListWithRef(value);
@@ -287,22 +293,28 @@ writer.reset();
 ## 构造器方法
 
 ```javascript
-var reader = new Reader(stream[, simple[, useHarmonyMap]]);
+var reader = new Reader(stream[, simple[, useHarmonyMap[, binary]]]);
 ```
 
-第一个参数 `stream` 是一个 `BytesIO` 的实例对象，反序列化数据将会从该对象中读取。
+第一个参数 `stream` 是一个 `StringIO` 的实例对象，反序列化数据将会从该对象中读取。
 
 第二个参数 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
 
 第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。默认值为 `false`。
 
+第四个参数 `binary` 为 `true` 时，`StringIO` 的实例对象中的数据为二进制字符串，为 `false` 时，`StringIO` 的实例对象中的数据为普通字符串。只有当序列化数据中包含二进制字符串数据时，才需要将该参数设置为 `true`。
+
 ## stream 属性
 
-只读属性，返回当前用于读取反序列化数据的 `BytesIO` 实例对象。该属性的值即上面构造器中的第一个参数。
+只读属性，返回当前用于读取反序列化数据的 `StringIO` 实例对象。该属性的值即上面构造器中的第一个参数。
 
 ## useHarmonyMap 属性
 
 功能同上面的第三个参数一样，可以在对象创建之后进行设置。
+
+## binary 属性
+
+功能同上面的第四个参数一样，可以在对象创建之后进行设置。
 
 ## checkTag 方法
 
@@ -310,7 +322,7 @@ var reader = new Reader(stream[, simple[, useHarmonyMap]]);
 reader.checkTag(expectTag[, tag]);
 ```
 
-如果第二个参数不存在，则自动读取当前流中的一个字节作为 `tag` 值。如果 `expectTag` 和 `tag` 不一致，则抛出异常。
+如果第二个参数不存在，则自动读取当前流中的一个字符作为 `tag` 值。如果 `expectTag` 和 `tag` 不一致，则抛出异常。
 
 该方法没有返回值。
 
@@ -320,9 +332,9 @@ reader.checkTag(expectTag[, tag]);
 reader.checkTags(expectTags[, tag]);
 ```
 
-如果第二个参数不存在，则自动读取当前流中的一个字节作为 `tag` 值。如果 `expectTags` 中不包含 `tag`，则抛出异常。
+如果第二个参数不存在，则自动读取当前流中的一个字符作为 `tag` 值。如果 `expectTags` 中不包含 `tag`，则抛出异常。
 
-`expectTags` 是一个数组，该数组中包含一个或多个 hprose.Tags 中的枚举值，当然也可以是其它 0-255 的任意整数，但通常不会用其它取值。
+`expectTags` 是一个字符数组或者字符串，该数组或字符串中包含一个或多个 hprose.Tags 中的枚举值，但通常不会用其它取值。
 
 如果该方法执行成功，返回 `tag` 值。
 
@@ -412,18 +424,18 @@ reader.readTimeWithoutTag();
 
 如果反序列化过程中发生错误，则会抛出异常。
 
-## readBytes 方法
+## readBinary 方法
 
 ```javascript
-reader.readBytes();
+reader.readBinary();
 ```
 
-从当前数据流中反序列化一个二进制数据结果并返回。返回结果为 `Uint8Array` 类型的实例对象。
+从当前数据流中反序列化一个二进制数据结果并返回。返回结果为 `BinaryString` 类型的实例对象。只有当 `binary` 属性为 `true` 时，该方法才能调用，否则抛出异常。
 
 如果反序列化过程中发生错误，则会抛出异常。
 
 ```javascript
-reader.readBytesWithoutTag();
+reader.readBinaryWithoutTag();
 ```
 
 从当前数据流中反序列化一个二进制数据结果并返回。该方法假设序列化标记已被读取，并且其值为 hprose.Tags.TagBytes。
@@ -543,43 +555,44 @@ reader.reset();
 # serialize 方法
 
 ```javascript
-hprose.Formatter.serialize(value[, simple]);
+hprose.Formatter.serialize(value[, simple[, binary]]);
 ```
 
-该方法会将 `value` 进行序列化并返回序列化后的数据。如果 `simple` 为 `true`，则不使用引用方式序列化，通常在序列化的数据 `value` 中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。
+该方法会将 `value` 进行序列化并返回序列化后的数据。如果 `simple` 为 `true`，则不使用引用方式序列化，通常在序列化的数据 `value` 中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），尤其是当引用数据中包括递归数据时，如果不使用引用方式，会陷入死循环导致堆栈溢出的错误。如果 `value` 中包含有二进制数据，则需要将 `binary` 参数设置为 `true`，否则设置为 `false`（即默认值）。
 
-返回结果为 Uint8Array 类型的对象实例。
+返回结果为 `String` 类型的对象实例。
 
 如果序列化过程中发生错误，则会抛出异常。
 
 hprose 还提供了一个简化写法：
 
 ```javascript
-hprose.serialize(value[, simple]);
+hprose.serialize(value[, simple[, binary]]);
 ```
 
-注意：该简化写法跟完整写法返回值类型不同，简化写法的返回值为 BytesIO 类型的对象实例。
+该简化写法跟完整写法在功能上没有任何区别。
 
 # unserialize 方法
 
 ```javascript
-hprose.Formatter.unserialize(stream[, simple[, useHarmonyMap]]);
+hprose.Formatter.unserialize(stream[, simple[, useHarmonyMap[, binary]]]);
 ```
 
 从数据流 `stream` 中读取数据并返回反序列化结果。如果当前数据流中包含有多个序列化数据，则一次只返回一个结果。
 
-`stream` 为反序列化的数据来源，它可以是一个 `BytesIO` 对象，也可以是一个 `ArrayBuffer` 或 `Uint8Array` 对象。
+`stream` 为反序列化的数据来源，它可以是一个 `StringIO` 对象，也可以是一个字符串类型的对象。
 
 第二个参数 `simple` 如果为 `true`，则不使用引用方式反序列化，通常在反序列化的数据中不包含引用类型数据时，设置为 `true` 可以加快速度。当包含引用类型数据时，需要设置为 `false`（即默认值），否则会抛出异常。
 
 第三个参数 `useHarmonyMap` 如果为 `true`，则反序列化 Map 时，会以 ECMAScript 6 中的 Map 类型的实例对象返回反序列化值。否则返回 Object 对象。当反序列化的 Map 的键（key）为非字符串以外的其它类型（或多种混合类型）时，将该参数设置为 `true` 可以得到更准确的反序列化结果。默认值为 `false`。
 
+第四个参数 `binary` 为 `true` 时，`StringIO` 的实例对象中的数据为二进制字符串，为 `false` 时，`StringIO` 的实例对象中的数据为普通字符串。只有当序列化数据中包含二进制字符串数据时，才需要将该参数设置为 `true`。
 如果反序列化过程中发生错误，则会抛出异常。
 
 hprose 还提供了一个简化写法：
 
 ```javascript
-hprose.unserialize(stream[, simple[, useHarmonyMap]]);
+hprose.unserialize(stream[, simple[, useHarmonyMap[, binary]]]);
 ```
 
 该简化写法跟完整写法在功能上没有任何区别。
