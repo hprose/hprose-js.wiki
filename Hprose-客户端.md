@@ -190,6 +190,14 @@ HTTP 服务地址与普通的 URL 地址没有区别，支持 `http` 和 `https`
 
 # 客户端属性
 
+## onerror 属性
+
+该属性为函数类型，默认值为空函数（即无任何操作的函数）。
+
+当客户端调用发生错误时，如果没有为调用设置异常处理回调函数，则该属性将被回调。回调函数有两个参数，第一个参数是方法名（字符串类型），第二个参数是调用中发生的错误（通常为 Error 对象）。
+
+# 客户端方法
+
 ## uri 方法
 
 ```javascript
@@ -205,6 +213,19 @@ client.id();
 ```
 
 该方法返回当前客户端在进行推送订阅时的唯一编号。在没有进行推送订阅或者使用自己指定 id 方式进行推送订阅时，该方法返回值为 null。你也可以调用 `client['#']();` 方法来手动从服务器端获取该 `id` 的值。
+
+## binary 方法
+
+```javascript
+client.binary(value);
+client.binary();
+```
+
+有参数时为设置 `binary` 的值，无参数时返回 `binary` 的设置值，该方法的参数和返回值为 `Boolean` 类型。默认值为 `false`。
+
+该方法表示当前客户端的调用是否允许传输二进制数据。
+
+你也可以针对某个调用进行单独设置。
 
 ## failswitch 方法
 
@@ -314,19 +335,16 @@ client.keepAlive();
 
 该方法表示客户端和服务器端之间是否保持长连接。该属性对 TCP 和 WebSocket 客户端有效。
 
-## filter 属性
+## filter 方法
 
-该属性可以为对象类型或对象数组类型。默认值为 null。
+```javascript
+client.filter(value);
+client.filter();
+```
+
+有参数时为设置 `filter` 的值，无参数时返回 `filter` 的设置值，该方法的参数和返回值可以为对象类型或对象数组类型。默认值为 null。
 
 该属性的作用是可以设置一个或多个 `Filter` 对象。关于 `Filter` 对象，我们将作为单独的章节进行介绍，这里暂且略过。
-
-## onerror 属性
-
-该属性为函数类型，默认值为空函数（即无任何操作的函数）。
-
-当客户端调用发生错误时，如果没有为调用设置异常处理回调函数，则该属性将被回调。回调函数有两个参数，第一个参数是方法名（字符串类型），第二个参数是调用中发生的错误（通常为 Error 对象）。
-
-# 客户端方法
 
 ## addFilter 方法
 
@@ -364,7 +382,6 @@ client.useService(uri, functions);
 例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = new hprose.HttpClient('http://www.hprose.com/example/', ['hello']);
 client.hello("World", function(result) { console.log(result); });
 ```
@@ -372,7 +389,6 @@ client.hello("World", function(result) { console.log(result); });
 跟下面的代码的效果完全相同。
 
 ```javascript
-var hprose = require('hprose');
 var client = new hprose.HttpClient();
 var proxy = client.useService('http://www.hprose.com/example/', ['hello']);
 proxy.hello("World", function(result) { console.log(result); });
@@ -420,6 +436,7 @@ client.invoke(name[, args[, onsuccess[, onerror[, settings]]]]);
 `settings` 参数可以包括以下设置：
 
 * `mode`
+* `binary`
 * `byref`
 * `simple`
 * `failswitch`
@@ -455,11 +472,9 @@ client.invoke(name[, args[, onsuccess[, onerror[, settings]]]]);
 这样说明也许有些晦涩，让我们来看一个例子就清楚了：
 
 ```javascript
-var hprose = require('hprose');
-var BytesIO = hprose.BytesIO;
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
-    console.log(result.constructor, BytesIO.toString(result));
+    console.log(result);
 }
 client.hello("World", onsuccess, { mode: hprose.Normal, sync: true });
 client.hello("World", onsuccess, { mode: hprose.Serialized, sync: true });
@@ -483,11 +498,9 @@ client.hello("World", onsuccess, { mode: hprose.RawWithEndTag, sync: true });
 由于历史原因，为了兼容旧版本的 hprose 的写法，该设置也可以不写在 `settings` 对象中，例如上面程序还可以这样写：
 
 ```javascript
-var hprose = require('hprose');
-var BytesIO = hprose.BytesIO;
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
-    console.log(result.constructor, BytesIO.toString(result));
+    console.log(result);
 }
 client.hello("World", onsuccess, hprose.Normal, { sync: true });
 client.hello("World", onsuccess, hprose.Serialized, { sync: true });
@@ -502,7 +515,6 @@ client.hello("World", onsuccess, hprose.RawWithEndTag, { sync: true });
 该设置表示调用是否为引用参数传递方式。例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['swapKeyAndValue']);
 var weeks = {
@@ -554,9 +566,13 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 
 同样，由于历史原因，为了兼容旧版本的 hprose 的写法，该设置也可以不写在 `settings` 对象中，而直接将 `true` 跟在 `onsuccess` 之后也是可以的。
 
+### binary
+
+该设置表示本次调用中所传输的参数是否包含二进制数据。前面在方法介绍中已经进行了说明，这里就不在重复。
+
 ### simple
 
-该设置表示本次调用中所传输的参数是否为简单数据。前面在属性介绍中已经进行了说明，这里就不在重复。
+该设置表示本次调用中所传输的参数是否为简单数据。前面在方法介绍中已经进行了说明，这里就不在重复。
 
 ### failswitch
 
@@ -601,7 +617,6 @@ client.swapKeyAndValue(weeks, onsuccess, { byref: true });
 上面这些设置除了可以作为 `settings` 参数的属性传入以外，还可以在远程方法上直接进行属性设置，这些设置会成为 `settings` 参数的默认值。例如上面那个引用参数传递的例子还可以写成这样：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/',
                                  ['swapKeyAndValue']);
 var weeks = {
@@ -632,7 +647,6 @@ client.swapKeyAndValue(weeks);
 因为 invoke 方法的返回值是一个 `promise` 对象，因此它可以进行链式调用，例如：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/', ['sum']);
 client.sum(1, 2)
       .then(function(result) {
@@ -661,7 +675,6 @@ client.sum(1, 2)
 因此，上面的链式调用还可以直接简化为：
 
 ```javascript
-var hprose = require('hprose');
 var client = hprose.Client.create('http://www.hprose.com/example/', ['sum']);
 client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
     console.log(result);
@@ -671,8 +684,7 @@ client.sum(client.sum(client.sum(1, 2), 3), 4).then(function(result) {
 这比上面的链式调用更加直观。尤其是当一个调用的参数依赖于其它几个调用的结果时候，例如：
 
 ```javascript
-var hprose = require('hprose'),
-    wrap = hprose.Future.wrap,
+var wrap = hprose.Future.wrap,
     client = hprose.Client.create('http://www.hprose.com/example/', ['sum']),
     log = wrap(console.log, console),
     r1 = client.sum(1, 3, 5, 7, 9),
@@ -708,11 +720,9 @@ client.batch.end([settings]);
 通过这两个方法，可以实现批处理调用。例如：
 
 ```javascript
-var hprose = require('hprose');
-var BytesIO = hprose.BytesIO;
 var client = hprose.Client.create('http://www.hprose.com/example/', ['hello']);
 function onsuccess(result) {
-    console.log(result.constructor, BytesIO.toString(result));
+    console.log(result);
 }
 client.batch.begin();
 client.hello("World", onsuccess, { mode: hprose.Normal });
@@ -726,10 +736,10 @@ client.batch.end({ idempotent: true });
 
 >
 ```
-[Function: String] 'Hello World'
-[Function: Uint8Array] 's11"Hello World"'
-[Function: Uint8Array] 'Rs11"Hello World"'
-[Function: Uint8Array] 'Rs11"Hello World"z'
+'Hello World'
+'s11"Hello World"'
+'Rs11"Hello World"'
+'Rs11"Hello World"z'
 ```
 >
 
@@ -742,8 +752,7 @@ client.batch.end({ idempotent: true });
 因此前面这个例子：
 
 ```javascript
-var hprose = require('hprose'),
-    wrap = hprose.Future.wrap,
+var wrap = hprose.Future.wrap,
     client = hprose.Client.create('http://www.hprose.com/example/', ['sum']),
     log = wrap(console.log, console),
     r1 = client.sum(1, 3, 5, 7, 9),
@@ -766,6 +775,7 @@ log(r1, r2, r3);
 
 以下选项仅在 `endBatch` 方法中设置有效：
 
+* binary
 * failswitch
 * timeout
 * idempotent
@@ -776,7 +786,7 @@ log(r1, r2, r3);
 另外，还有一个 `userdata` 选项比较特殊，它在两个里面都可以设置，但两处设置所在的上下文是不同的。
 
 >***
->:warning: 在 hprose 1.4 到 1.6 的 HTML5 版本中也实验性的加入了批处理调用支持，旧版本中批处理的 API 是 `beginBatch` 和 `endBatch` 这两个方法，这两个方法都没有参数，这个功能在这些旧版本中有很多限制，因此不推荐在旧版本中使用该功能。在 hprose 2.0 中，`beginBatch` 和 `endBatch` 这两个方法已废止。请使用新的 `batch.begin` 和 `batch.end` 方法来代替。
+>:warning: 在 hprose 1.4 到 1.6 的 JavaScript 版本中也实验性的加入了批处理调用支持，旧版本中批处理的 API 是 `beginBatch` 和 `endBatch` 这两个方法，这两个方法都没有参数，这个功能在这些旧版本中有很多限制，因此不推荐在旧版本中使用该功能。在 hprose 2.0 中，`beginBatch` 和 `endBatch` 这两个方法已废止。请使用新的 `batch.begin` 和 `batch.end` 方法来代替。
 >***
 
 ## subscribe 方法
@@ -817,25 +827,45 @@ client.unsubscribe(topic, id, callback)
 
 # Hprose 的 TCP 客户端的特殊设置
 
-hprose for HTML5 的 TCP 客户端是基于 chrome.sockets.tcp 实现的。因此它只可以在 chrome apps 或基于 ionic/cordova 的 android、iOS 应用中使用。
+hprose for JavaScript 的 TCP 客户端是基于 chrome.sockets.tcp 实现的。因此它只可以在 chrome apps 或基于 ionic/cordova 的 android、iOS 应用中使用。
 
 在 ionic/cordova 中使用时，需要安装 cordova-plugin-chrome-apps-sockets-tcp 插件。
 
-## noDelay 属性
+## noDelay 方法
+
+```javascript
+client.noDelay(value);
+client.noDelay();
+```
 
 用于设置在 TCP 上是否禁用 Nagle 算法。默认为 `true`。
 
-## fullDuplex 属性
+## fullDuplex 方法
+
+```javascript
+client.fullDuplex(value);
+client.fullDuplex();
+```
 
 用于设置是否启用全双工通讯方式。在全双工通讯方式下，客户端发出调用请求后，不需要等待返回响应结果，就可以在同一个连接上发送下一个调用请求，而且在发送请求的过程中，可以同时接收服务器端返回的响应数据。也就是说，在该模式下，客户端和服务器之间的连接的利用率将会更高。尤其是在服务器返回响应较慢，或者服务器和客户端之间有推送请求时，客户端和服务器端只需要一个连接就足够了。而在半双工通讯模式下，则需要多个连接才可以。
 
-不过该属性默认值为 `false`，原因是 hprose 旧版本的 TCP 服务器仅支持半双工通讯方式。你只有确认服务器端支持全双工通讯方式的情况下，才可以开启该选项，否则，在通讯中会得到异常信息。
+不过该设置默认值为 `false`，原因是 hprose 旧版本的 TCP 服务器仅支持半双工通讯方式。你只有确认服务器端支持全双工通讯方式的情况下，才可以开启该选项，否则，在通讯中会得到异常信息。
 
-## maxPoolSize 属性
+## maxPoolSize 方法
+
+```javascript
+client.maxPoolSize(value);
+client.maxPoolSize();
+```
 
 用于设置连接池中的最大连接数。默认值为 10。当开启全双工通讯方式后，可以将该值设置为 1。
 
-## poolTimeout 属性
+## poolTimeout 方法
+
+```javascript
+client.poolTimeout(value);
+client.poolTimeout();
+```
 
 用于设置连接池中的连接的空闲超时时间。默认值为 30000，单位是毫秒（ms）。
 
