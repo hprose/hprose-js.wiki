@@ -488,10 +488,10 @@ client.hello("World", onsuccess, { mode: hprose.RawWithEndTag, sync: true });
 
 >
 ```
-[Function: String] 'Hello World'
-[Function: Uint8Array] 's11"Hello World"'
-[Function: Uint8Array] 'Rs11"Hello World"'
-[Function: Uint8Array] 'Rs11"Hello World"z'
+'Hello World'
+'s11"Hello World"'
+'Rs11"Hello World"'
+'Rs11"Hello World"z'
 ```
 >
 
