@@ -99,7 +99,9 @@ function(name, args, context, next) {
 function loghandler(name, args, context, next) {
     console.log("before invoke:", name, args);
     var result = next(name, args, context);
-    console.log("after invoke:", name, args, result.inspect());
+    result.then(function(result) {
+        console.log("after invoke:", name, args, result);
+    });
     return result;
 }
 var client = hprose.Client.create("http://www.hprose.com/example/", ['hello']);
@@ -113,14 +115,12 @@ client.hello("world", function(result) {
 >
 ```
 before invoke: hello ["world"]
-after invoke: hello ["world"] Object {state: "pending"}
+after invoke: hello ["world"] Hello world
 Hello world
 ```
 >
 
-通过客户端的输出我们会发现结果是个 `promise` 对象，而且在我们输出的时候，这个结果还没准备好。原因是 hprose 的 javascript 客户端是异步的，因此，结果用 `promise` 对象表示。
-
-对于客户端的调用中间件，返回值必须是一个 `promise` 对象。
+通过上面的输出，我们会发现结果 result 是个 promise 对象。但参数值 args 在 loghandler 里并不包含 Promise 的值，原因是 Hprose 内部已经对参数值处理过了。这样对于中间件编写就方便了很多，只需要处理异步结果就可以了。
 
 ## 缓存调用
 
@@ -131,7 +131,9 @@ Hello world
 function loghandler(name, args, context, next) {
     console.log("before invoke:", name, args);
     var result = next(name, args, context);
-    console.log("after invoke:", name, args, result.inspect());
+    result.then(function(result) {
+        console.log("after invoke:", name, args, result);
+    });
     return result;
 }
 var cache = {};
@@ -173,15 +175,15 @@ client.hello("no cache world", function(result) {
 >
 ```
 before invoke: hello ["cache world"]
-after invoke: hello ["cache world"] Object {state: "pending"}
 before invoke: hello ["no cache world"]
-after invoke: hello ["no cache world"] Object {state: "pending"}
 before invoke: hello ["no cache world"]
-after invoke: hello ["no cache world"] Object {state: "pending"}
+after invoke: hello ["no cache world"] Hello no cache world
 Hello no cache world
+after invoke: hello ["no cache world"] Hello no cache world
+Hello no cache world
+after invoke: hello ["cache world"] Hello cache world
 Hello cache world
 Hello cache world
-Hello no cache world
 ```
 >
 
@@ -227,7 +229,9 @@ function(batches, context, next) {
 function batchloghandler(batches, context, next) {
     console.log("before invoke:", batches);
     var result = next(batches, context);
-    console.log("after invoke:", batches, result);
+    result.then(function(result) {
+        console.log("after invoke:", batches, result);
+    });
     return result;
 }
 var log = hprose.Future.wrap(console.log, console);
@@ -246,7 +250,7 @@ log(r1, r2, r3);
 >
 ```
 before invoke: [Object, Object, Object]
-after invoke: [Object, Object, Object] Object {state: "pending"}
+after invoke: [Object, Object, Object] [Object, Object, Object]
 Hello world 1 Hello world 2 Hello world 3
 ```
 >
