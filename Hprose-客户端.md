@@ -225,8 +225,6 @@ client.binary();
 
 该方法表示当前客户端的调用是否允许传输二进制数据。
 
-注意，`binary` 模式并不是在所有情况下都能正常工作，对于 HTTP 服务，只有客户端所在环境支持 XHR2 时，才支持发送 `binary` 数据。
-
 你也可以针对某个调用进行单独设置。
 
 ## failswitch 方法
@@ -526,7 +524,7 @@ var weeks = {
     'Thursday': 'Thu',
     'Friday': 'Fri',
     'Saturday': 'Sat',
-    'Sunday': 'Sun',
+    'Sunday': 'Sun'
 };
 function onsuccess(result, args) {
     console.log(weeks.constructor, weeks);
